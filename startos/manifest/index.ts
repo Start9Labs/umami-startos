@@ -5,7 +5,7 @@ export const manifest = setupManifest({
   id: 'umami',
   title: 'Umami',
   license: 'MIT',
-  packageRepo: 'https://github.com/stupleb/umami-startos',
+  packageRepo: 'https://github.com/Start9Labs/umami-startos',
   upstreamRepo: 'https://github.com/umami-software/umami',
   marketingUrl: 'https://umami.is',
   donationUrl: null,
