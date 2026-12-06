@@ -9,7 +9,7 @@ to its maintainers, with **Report a vulnerability** on the
 
 Email your report privately, never in a public issue, pull request or discussion:
 
-- Email: stupleb@pm.me
+- Email: security@start9.com
 
 Include:
 

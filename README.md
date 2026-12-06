@@ -226,7 +226,10 @@ The database is dumped with `pg_dump` and replayed on restore; its files are nev
 password hash, its Tracker URL and its two-factor encryption key, all matching the restored
 database.
 
-Nothing is excluded, and a restored instance needs no further steps.
+Nothing is excluded. A domain on the Tracker interface is not part of the backup: until the
+Tracker serves the stored Tracker URL's hostname again, Umami uses the preferred address and the
+**Set Tracker URL** task returns (see [Tasks](#tasks)). Add the domain back and the stored choice
+applies again.
 
 ## Limitations and Differences
 
