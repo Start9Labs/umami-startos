@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises'
 import { SubContainer, utils } from '@start9labs/start-sdk'
 import { hashSync } from 'bcryptjs'
 import { manifest } from './manifest'
@@ -31,7 +32,7 @@ export const getRandomPassword = () =>
 export const hashPassword = (password: string) => hashSync(password, 10)
 
 export const dbMounts = sdk.Mounts.of().mountVolume({
-  volumeId: 'db',
+  volume: sdk.volumes.db,
   subpath: null,
   mountpoint: postgresPath,
   readonly: false,
@@ -72,15 +73,23 @@ const psql = (sql: string) => [
 ]
 
 // One failed check stops every dependent (start-technologies#3803), so fail only after three misses in a row.
-export const tolerant = async (probe: () => Promise<boolean>) => {
+export const tolerant = async (
+  signal: AbortSignal,
+  probe: () => Promise<boolean>,
+) => {
   for (let attempt = 0; attempt < 3; attempt++) {
+    signal.throwIfAborted()
     if (await probe()) return true
-    await new Promise((resolve) => setTimeout(resolve, 2_000))
+    await delay(2_000, undefined, { signal })
   }
   return false
 }
 
-export const pgIsReady = async (sub: PostgresSub, timeoutSeconds: number) =>
+export const pgIsReady = async (
+  sub: PostgresSub,
+  timeoutSeconds: number,
+  abort?: AbortSignal,
+) =>
   (
     await sub.exec(
       [
@@ -93,7 +102,7 @@ export const pgIsReady = async (sub: PostgresSub, timeoutSeconds: number) =>
         '-t',
         String(timeoutSeconds),
       ],
-      { timeout: (timeoutSeconds + 5) * 1000 },
+      { timeout: (timeoutSeconds + 5) * 1000, abort },
     )
   ).exitCode === 0
 

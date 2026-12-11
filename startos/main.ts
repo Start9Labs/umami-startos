@@ -86,8 +86,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
       },
       ready: {
         display: null,
-        fn: async () =>
-          (await tolerant(() => pgIsReady(postgresSub, 15)))
+        fn: async (signal) =>
+          (await tolerant(signal, () => pgIsReady(postgresSub, 15, signal)))
             ? { result: 'success', message: null }
             : { result: 'starting', message: null },
       },
@@ -175,10 +175,10 @@ export const main = sdk.setupMain(async ({ effects }) => {
       ready: {
         display: i18n('Dashboard'),
         gracePeriod: 60_000,
-        fn: async () =>
-          (await tolerant(() =>
+        fn: async (signal) =>
+          (await tolerant(signal, () =>
             fetch(`http://127.0.0.1:${uiPort}/api/heartbeat`, {
-              signal: AbortSignal.timeout(10_000),
+              signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
             }).then(
               (res) => res.ok,
               () => false,

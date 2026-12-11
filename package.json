@@ -1,7 +1,7 @@
 {
   "name": "umami-startos",
   "dependencies": {
-    "@start9labs/start-sdk": "4.1.0",
+    "@start9labs/start-sdk": "5.0.1",
     "bcryptjs": "3.0.3"
   },
   "overrides": {
