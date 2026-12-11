@@ -55,6 +55,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
     internalTrackerPort,
     {
       protocol: null,
+      transport: 'tcp',
       preferredExternalPort: internalTrackerPort,
       addSsl: null,
       secure: null,
